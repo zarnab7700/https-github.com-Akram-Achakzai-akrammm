@@ -1,0 +1,6 @@
+{
+  "name": "Girls Cadet College Management System",
+  "description": "A comprehensive administrative, academic, marks entry, health tracking, hostel, discipline, and visual reports portal for Girls Cadet Colleges.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

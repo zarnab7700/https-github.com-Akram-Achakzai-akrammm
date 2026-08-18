@@ -1,0 +1,231 @@
+@import "tailwindcss";
+
+@media print {
+  /* Hide all interactive, navigation, and input UI components when printing */
+  aside,
+  header,
+  nav,
+  button,
+  select,
+  input,
+  .no-print,
+  #active-role-swapper,
+  #desktop-sidebar-pane,
+  #mobile-drawer-overlay,
+  .print-hidden,
+  #reports-module-wing > div:nth-child(1), /* Top Banner Banner */
+  #reports-module-wing > div:nth-child(2), /* Primary Sub Tabs row */
+  #reports-module-wing > div:nth-child(3)  /* Filter Controls card */
+  {
+    display: none !important;
+  }
+
+  /* Optimize layout canvas backings for white paper printer sizes */
+  html,
+  body,
+  main,
+  #root,
+  .flex-1 {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    position: static !important;
+  }
+
+  /* Expand margins for the print focus container */
+  #reports-module-wing {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Force color retention for badges, table header background fill, indicator rings */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+    border-color: #d1d5db !important;
+  }
+
+  /* Break rows beautifully on longer pages */
+  tr {
+    page-break-inside: avoid !important;
+  }
+  thead {
+    display: table-header-group !important;
+  }
+
+  /* High fidelity print borders & typography sizing */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 11px !important;
+  }
+  th, td {
+    padding: 6px 8px !important;
+    border: 1px solid #e5e7eb !important;
+  }
+}
+
+/* Ensure Tailwind v4 knows we are using selector/class-based dark mode toggling */
+@variant dark (&:where(.dark, .dark *));
+
+/* === High-Fidelity Professional Dark Theme === */
+html.dark {
+  background-color: #090d1a !important;
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: #060913 !important;
+  color: #f1f5f9 !important;
+}
+
+/* Containers & Cards */
+.dark .bg-white {
+  background-color: #0f1524 !important; /* deep cosmic blue-slate */
+}
+.dark .bg-slate-50, 
+.dark .bg-slate-100 {
+  background-color: #0b0f1a !important; /* dark slate background shades */
+}
+.dark .bg-indigo-50/20 {
+  background-color: rgba(99, 102, 241, 0.08) !important;
+}
+.dark .bg-slate-100\/80 {
+  background-color: rgb(11 15 26 / 80%) !important;
+}
+
+/* Sidebar and drawer components */
+.dark #desktop-sidebar-pane,
+.dark .bg-indigo-950 {
+  background-color: #0a0e1c !important;
+  border-color: #1a1e2d !important;
+}
+
+/* Headers and banners */
+.dark header, 
+.dark .bg-indigo-900 {
+  background-color: #0d1224 !important;
+  border-color: #1e2438 !important;
+}
+
+/* Overriding light slate typography to standard radiant slate/grey readability scales */
+.dark .text-slate-900, 
+.dark .text-slate-950, 
+.dark .text-slate-800 {
+  color: #f8fafc !important;
+}
+.dark .text-slate-700, 
+.dark .text-slate-650,
+.dark .text-slate-600 {
+  color: #cbd5e1 !important; /* slate-300 */
+}
+.dark .text-slate-500,
+.dark .text-slate-505 {
+  color: #94a3b8 !important; /* slate-400 */
+}
+.dark .text-slate-400 {
+  color: #64748b !important;
+}
+.dark .text-indigo-950 {
+  color: #e2e8f0 !important;
+}
+.dark .text-indigo-900 {
+  color: #cbd5e1 !important;
+}
+.dark .text-indigo-800 {
+  color: #a5b4fc !important;
+}
+.dark .text-indigo-700 {
+  color: #818cf8 !important;
+}
+
+/* Status overlays / alerts text colors */
+.dark .text-emerald-700 { color: #34d399 !important; }
+.dark .text-amber-700 { color: #fbbf24 !important; }
+.dark .text-rose-700 { color: #f87171 !important; }
+
+/* Interactive Borders & Dividers */
+.dark .border-slate-200, 
+.dark .border-slate-200\/60,
+.dark .border-slate-100,
+.dark .border-slate-255,
+.dark .border-slate-250 {
+  border-color: #1e2438 !important; /* matching dark-blue borders */
+}
+.dark .divide-slate-100 > * {
+  border-color: #1e2438 !important;
+}
+.dark .border-indigo-100, .dark .border-indigo-200 {
+  border-color: #312e81 !important; /* deep indigo */
+}
+
+/* Inputs, Dropdowns, Date Fields, Filters */
+.dark input, 
+.dark select, 
+.dark textarea {
+  background-color: #0f1524 !important;
+  color: #f8fafc !important;
+  border-color: #1e2438 !important;
+}
+.dark input:focus, 
+.dark select:focus, 
+.dark textarea:focus {
+  border-color: #6366f1 !important;
+  outline: none;
+}
+.dark input::placeholder {
+  color: #475569 !important;
+}
+
+/* Option dropdown lists (native dropdown styling backdrops) */
+.dark option {
+  background-color: #0f1524 !important;
+  color: #f8fafc !important;
+}
+
+/* Shadow enhancements for dark depth tracking */
+.dark .shadow-xl, 
+.dark .shadow-2xl, 
+.dark .shadow-md, 
+.dark .shadow-lg {
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.7), 0 10px 15px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Hover list items */
+.dark .hover\:bg-slate-50:hover, 
+.dark .hover\:bg-slate-50\/80:hover {
+  background-color: #141b30 !important;
+}
+
+/* Dashboard summary widgets / interactive items */
+.dark .hover\:bg-indigo-50:hover {
+  background-color: #1e1b4b !important;
+}
+.dark .bg-indigo-50 {
+  background-color: #1e1b4b !important;
+  color: #e0e7ff !important;
+}
+
+/* Scrollbars for beautiful dark UI navigation */
+.dark *::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.dark *::-webkit-scrollbar-track {
+  background: #090d1a !important;
+}
+.dark *::-webkit-scrollbar-thumb {
+  background: #1e2438 !important;
+  border-radius: 4px;
+}
+.dark *::-webkit-scrollbar-thumb:hover {
+  background: #334155 !important;
+}
+
